@@ -6,9 +6,10 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 100%);
     min-height: 100vh;
     padding: 20px;
+    color: #e6e6e6;
 }
 
 .container {
@@ -18,10 +19,10 @@ body {
 
 header {
     text-align: center;
-    color: white;
+    color: #e6e6e6;
     margin-bottom: 40px;
     padding: 20px;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.5);
     border-radius: 10px;
 }
 
@@ -41,7 +42,7 @@ header p {
     gap: 10px;
     margin-bottom: 30px;
     padding: 20px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(30, 30, 40, 0.7);
     border-radius: 10px;
     backdrop-filter: blur(10px);
     flex-wrap: wrap;
@@ -51,18 +52,18 @@ header p {
     flex: 1;
     min-width: 200px;
     padding: 12px 15px;
-    border: 2px solid white;
+    border: 2px solid #4a4a4a;
     border-radius: 5px;
     font-size: 1em;
-    background: rgba(255, 255, 255, 0.9);
-    color: #333;
+    background: rgba(30, 30, 40, 0.9);
+    color: #e6e6e6;
     transition: all 0.3s ease;
 }
 
 #timezoneInput:focus {
     outline: none;
-    background: white;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    background: #3a3a4a;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
 }
 
 button {
@@ -109,14 +110,17 @@ button {
 }
 
 .clock-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(30, 30, 40, 0.9);
     border-radius: 15px;
     padding: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     text-align: center;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .clock-card::before {
@@ -131,45 +135,65 @@ button {
 
 .clock-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
 }
 
 .timezone-name {
     font-size: 1.3em;
     font-weight: 700;
-    color: #333;
+    color: #e6e6e6;
     margin-bottom: 15px;
     text-transform: capitalize;
 }
 
 .digital-time {
-    font-size: 3em;
+    font-size: 2em;
     font-weight: bold;
     color: #667eea;
     font-family: 'Courier New', monospace;
     letter-spacing: 3px;
-    margin: 15px 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.ampm-time {
+    font-size: 2em;
+    font-weight: bold;
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+    margin: 10px 0;
+    display: block;
+    line-height: 1.2;
+}
+
+.time-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 10px 0;
 }
 
 .time-details {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 10px;
     margin: 15px 0;
     font-size: 0.9em;
-    color: #666;
+    color: #b0b0b0;
 }
 
 .detail-item {
     padding: 8px;
-    background: #f5f5f5;
+    background: #2a2a3a;
     border-radius: 5px;
+    text-align: center;
 }
 
 .detail-label {
     font-weight: 600;
-    color: #764ba2;
+    color: #667eea;
     display: block;
     font-size: 0.8em;
     margin-bottom: 3px;
@@ -177,15 +201,30 @@ button {
 
 .detail-value {
     font-size: 1.1em;
-    color: #333;
+    color: #e6e6e6;
+    font-family: 'Courier New', monospace;
 }
+
 
 .gmt-offset {
     font-size: 0.9em;
-    color: #999;
+    color: #b0b0b0;
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid #3a3a4a;
+}
+
+.global-timestamp {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(30, 30, 40, 0.9);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    color: #b0b0b0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
 }
 
 .remove-btn {
@@ -195,11 +234,11 @@ button {
     background: #ff6b6b;
     color: white;
     border: none;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
+    border-radius: 4px;
+    width: 25px;
+    height: 25px;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -212,39 +251,84 @@ button {
 }
 
 .info-panel {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(30, 30, 40, 0.9);
     border-radius: 15px;
     padding: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .info-panel h3 {
-    color: #333;
+    color: #e6e6e6;
     margin-bottom: 15px;
     font-size: 1.3em;
 }
 
 .timezone-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
-    max-height: 300px;
+    max-height: 500px;
     overflow-y: auto;
 }
 
+.continent-container {
+    margin-bottom: 25px;
+}
+
+.continent-container h4 {
+    color: #e6e6e6;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #667eea;
+    font-size: 1.2em;
+}
+
+.timezone-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
 .timezone-item {
-    padding: 8px 12px;
-    background: #f5f5f5;
-    border-radius: 5px;
+    padding: 12px 15px;
+    background: #2a2a3a;
+    border-radius: 10px;
     font-size: 0.9em;
     cursor: pointer;
-    transition: all 0.2s ease;
-    border-left: 3px solid #667eea;
+    transition: all 0.3s ease;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 40px;
 }
 
 .timezone-item:hover {
-    background: #e8e8e8;
+    background: #3a3a4a;
     border-left-color: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive design for timezone list */
+@media (max-width: 768px) {
+    .timezone-list-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .timezone-item {
+        padding: 10px;
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 480px) {
+    .timezone-list-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .continent-container h4 {
+        font-size: 1.1em;
+    }
 }
 
 /* Scrollbar styling */
@@ -253,7 +337,7 @@ button {
 }
 
 .timezone-list::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #2a2a3a;
     border-radius: 10px;
 }
 
